@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Cafe Qypshaq — Ақтөбедегі заманауи ресторан. А.Молдагулова 36/1. Тапсырыс беру: 8 707 032 04 04">
+    <meta name="theme-color" content="#1A1A1A">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Cafe Qypshaq — Ақтөбе</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C8A961;
+            --gold-light: #E8D5A3;
+            --dark: #1A1A1A;
+            --dark-card: #222222;
+            --dark-surface: #2A2A2A;
+            --cream: #FFF8EE;
+            --white: #FFFFFF;
+            --text-muted: #A0A0A0;
+            --accent-red: #C0392B;
+            --green-wa: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26,26,26,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200,169,97,0.15);
+            transition: background 0.3s;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(200,169,97,0.08);
+            flex-shrink: 0;
+        }
+
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            background: var(--dark-surface);
+            border-radius: 20px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            padding: 5px 14px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            min-width: 44px;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+            display: block;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 550px;
+            max-height: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.4) 0%, rgba(26,26,26,0.65) 50%, var(--dark) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 8px 24px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero-sub {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            color: rgba(255,255,255,0.8);
+            max-width: 500px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .video-toggle {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(200,169,97,0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(200,169,97,0.4);
+            color: var(--gold);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .video-toggle:hover {
+            background: rgba(200,169,97,0.45);
+            transform: scale(1.1);
+        }
+
+        .video-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            min-height: 48px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(200,169,97,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ===== INFO BAR ===== */
+        .info-bar {
+            background: var(--dark-card);
+            border-top: 1px solid rgba(200,169,97,0.1);
+            border-bottom: 1px solid rgba(200,169,97,0.1);
+        }
+
+        .info-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(200,169,97,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        .info-text small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+        }
+
+        .info-text strong {
+            font-size: 0.95rem;
+            color: var(--cream);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 12px auto 0;
+        }
+
+        /* ===== MENU ===== */
+        #menu {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 10px 24px;
+            border: 1px solid rgba(200,169,97,0.25);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 44px;
+        }
+
+        .menu-tab.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 500;
+        }
+
+        .menu-tab:hover:not(.active) {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .menu-card:hover {
+            border-color: rgba(200,169,97,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: var(--dark-surface);
+        }
+
+        .menu-card-body {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .menu-card-info { flex: 1; }
+
+        .menu-card-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .menu-card-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .menu-card-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .menu-card-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding-top: 4px;
+        }
+
+        .add-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(200,169,97,0.3);
+            background: transparent;
+            color: var(--gold);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .qty-control {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-control.visible { display: flex; }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid rgba(200,169,97,0.3);
+            background: transparent;
+            color: var(--gold);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .qty-num {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ===== CART FAB ===== */
+        .cart-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 30px rgba(200,169,97,0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .cart-fab:hover { transform: scale(1.1); }
+        .cart-fab.visible { display: flex; }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 22px;
+            height: 22px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== CART PANEL ===== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1001;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cart-overlay.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 100vw;
+            height: 100%;
+            height: 100dvh;
+            background: var(--dark-card);
+            z-index: 1002;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-panel.open { right: 0; }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-info small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .cart-item-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .cart-remove {
+            background: none;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 1.1rem;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .cart-total span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .cart-total strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: var(--green-wa);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            min-height: 52px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1EBE57;
+            transform: translateY(-1px);
+        }
+
+        .btn-whatsapp svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--white);
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== MAP ===== */
+        #location {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(200,169,97,0.15);
+            height: 400px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-card);
+            border-top: 1px solid rgba(200,169,97,0.1);
+            padding: 40px 24px;
+            padding-bottom: max(40px, env(safe-area-inset-bottom));
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-brand .logo-area { margin-bottom: 8px; }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(200,169,97,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+            transition: fill 0.3s;
+        }
+
+        .social-link:hover svg { fill: var(--dark); }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: rgba(26,26,26,0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 24px;
+            z-index: 999;
+            border-bottom: 1px solid rgba(200,169,97,0.1);
+        }
+
+        .mobile-menu.open { display: block; }
+
+        .mobile-menu a {
+            display: block;
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: color 0.3s;
+        }
+
+        .mobile-menu a:hover { color: var(--gold); }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE — TABLETS (max 1024px) ===== */
+        @media (max-width: 1024px) {
+            .about-grid { gap: 30px; }
+            .info-bar-inner { gap: 32px; }
+        }
+
+        /* ===== RESPONSIVE — MOBILE (max 768px) ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+
+            nav { height: 60px; padding: 0 16px; }
+            .mobile-menu { top: 60px; }
+
+            .hero { min-height: 500px; }
+            .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+            .hero-badge { font-size: 0.65rem; letter-spacing: 2px; padding: 6px 18px; }
+
+            section { padding: 60px 16px; }
+
+            .info-bar-inner {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+                padding: 20px 16px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .menu-tabs { gap: 6px; }
+            .menu-tab { padding: 8px 18px; font-size: 0.85rem; }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .social-links { justify-content: center; }
+
+            .map-wrapper { height: 300px; border-radius: 14px; }
+
+            .video-toggle {
+                bottom: 16px;
+                right: 16px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .cart-panel {
+                width: 100vw;
+                right: -100vw;
+            }
+        }
+
+        /* ===== RESPONSIVE — SMALL PHONES (max 480px) ===== */
+        @media (max-width: 480px) {
+            .logo { font-size: 1.25rem; }
+            .logo-icon { width: 36px; height: 36px; }
+            .logo-icon svg { width: 18px; height: 18px; }
+
+            .hero { min-height: 450px; }
+            .hero-content { padding: 0 16px; }
+            .hero-sub { font-size: 0.9rem; margin-bottom: 24px; }
+            .hero-buttons { gap: 10px; }
+            .hero-buttons .btn {
+                padding: 12px 24px;
+                font-size: 0.85rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .menu-card-img { height: 180px; }
+            .menu-card-body { padding: 16px; }
+            .menu-card-name { font-size: 0.95rem; }
+            .menu-card-price { font-size: 1.05rem; }
+
+            section { padding: 48px 14px; }
+            .section-header { margin-bottom: 32px; }
+
+            .map-wrapper { height: 250px; }
+
+            .cart-fab {
+                bottom: 16px;
+                right: 16px;
+                width: 54px;
+                height: 54px;
+            }
+        }
+
+        /* ===== RESPONSIVE — LARGE SCREENS (min 1400px) ===== */
+        @media (min-width: 1400px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Safe area for notch phones */
+        @supports (padding: env(safe-area-inset-bottom)) {
+            .cart-fab { bottom: max(24px, env(safe-area-inset-bottom)); }
+            footer { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="55%" dominant-baseline="central" text-anchor="middle" fill="#C8A961" font-family="'Playfair Display', serif" font-size="24" font-weight="700">Q</text>
+                </svg>
+            </div>
+            <div class="logo">QYPSHAQ</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#menu" data-kk="Мәзір" data-ru="Меню">Мәзір</a></li>
+            <li><a href="#about" data-kk="Біз туралы" data-ru="О нас">Біз туралы</a></li>
+            <li><a href="#location" data-kk="Мекенжай" data-ru="Адрес">Мекенжай</a></li>
+            <li>
+                <a href="https://wa.me/77070320404" target="_blank" class="btn btn-gold" style="padding:8px 20px;font-size:0.85rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+            </li>
+            <li>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="setLang('kk')">ҚАЗ</button>
+                    <button class="lang-btn" onclick="setLang('ru')">РУС</button>
+                </div>
+            </li>
+        </ul>
+        <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#menu" onclick="closeMobile()" data-kk="Мәзір" data-ru="Меню">Мәзір</a>
+    <a href="#about" onclick="closeMobile()" data-kk="Біз туралы" data-ru="О нас">Біз туралы</a>
+    <a href="#location" onclick="closeMobile()" data-kk="Мекенжай" data-ru="Адрес">Мекенжай</a>
+    <a href="https://www.instagram.com/cafe_qypshaq" target="_blank" onclick="closeMobile()" style="color:var(--gold);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:8px;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+    </a>
+    <a href="https://wa.me/77070320404" target="_blank" onclick="closeMobile()" style="color:var(--green-wa);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:8px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+    </a>
+    <div style="padding-top:14px;">
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLang('kk')">ҚАЗ</button>
+            <button class="lang-btn" onclick="setLang('ru')">РУС</button>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <video class="hero-media" id="heroVideo" autoplay muted loop playsinline
+           poster="загруженное.jpeg">
+        <source src="hero-video.mp4" type="video/mp4">
+    </video>
+    <img class="hero-media" id="heroFallback" src="загруженное.jpeg" alt="Cafe Qypshaq" style="display:none;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge" data-kk="Ақтөбе қаласы" data-ru="Город Актобе">Ақтөбе қаласы</div>
+        <h1>Cafe <span>Qypshaq</span></h1>
+        <p class="hero-sub" data-kk="Дәстүрлі дәмнің заманауи кеңістігі. Жайлылық пен дәм бір жерде." data-ru="Современное пространство традиционного вкуса. Уют и вкус в одном месте.">Дәстүрлі дәмнің заманауи кеңістігі. Жайлылық пен дәм бір жерде.</p>
+        <div class="hero-buttons">
+            <a href="#menu" class="btn btn-gold" data-kk="Мәзірді қарау" data-ru="Смотреть меню">Мәзірді қарау</a>
+            <a href="https://wa.me/77070320404" target="_blank" class="btn btn-outline" data-kk="Бронь жасау" data-ru="Забронировать">Бронь жасау</a>
+        </div>
+    </div>
+    <button class="video-toggle" id="videoToggle" onclick="toggleVideo()" title="Pause / Play" style="display:none;">
+        <svg id="pauseIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <svg id="playIcon" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+    <div class="info-bar-inner">
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="info-text">
+                <small data-kk="Мекенжай" data-ru="Адрес">Мекенжай</small>
+                <strong>А. Молдагулова 36/1</strong>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <div class="info-text">
+                <small data-kk="Жұмыс уақыты" data-ru="Время работы">Жұмыс уақыты</small>
+                <strong>11:00 – 01:00</strong>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="info-text">
+                <small data-kk="Байланыс" data-ru="Контакт">Байланыс</small>
+                <strong><a href="tel:+77070320404" style="color:var(--cream);text-decoration:none;">8 707 032 04 04</a></strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+    <div class="section-header fade-in">
+        <h2 data-kk="Біздің мәзір" data-ru="Наше меню">Біздің мәзір</h2>
+        <p data-kk="Таңдаңыз, корзинаға қосыңыз, WhatsApp арқылы тапсырыс беріңіз" data-ru="Выберите, добавьте в корзину, закажите через WhatsApp">Таңдаңыз, корзинаға қосыңыз, WhatsApp арқылы тапсырыс беріңіз</p>
+        <div class="gold-line"></div>
+    </div>
+    <div class="menu-tabs">
+        <button class="menu-tab active" onclick="filterMenu('all')" data-kk="Барлығы" data-ru="Все">Барлығы</button>
+        <button class="menu-tab" onclick="filterMenu('salad')" data-kk="Салаттар" data-ru="Салаты">Салаттар</button>
+        <button class="menu-tab" onclick="filterMenu('hot')" data-kk="Ыстық тағамдар" data-ru="Горячие блюда">Ыстық тағамдар</button>
+        <button class="menu-tab" onclick="filterMenu('combo')" data-kk="Комбо" data-ru="Комбо">Комбо</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-header fade-in">
+        <h2 data-kk="Біз туралы" data-ru="О нас">Біз туралы</h2>
+        <p data-kk="Дәстүр мен заманауи дәмнің үйлесімі" data-ru="Гармония традиций и современного вкуса">Дәстүр мен заманауи дәмнің үйлесімі</p>
+        <div class="gold-line"></div>
+    </div>
+    <div class="about-grid fade-in">
+        <div class="about-img">
+            <img src="загруженное.jpeg" alt="Cafe Qypshaq" loading="lazy">
+        </div>
+        <div class="about-text">
+            <h3 data-kk="Cafe Qypshaq — сіздің сүйікті орныңыз" data-ru="Cafe Qypshaq — ваше любимое место">Cafe Qypshaq — сіздің сүйікті орныңыз</h3>
+            <p data-kk="Біз Ақтөбе қаласында жайлы атмосфера мен ерекше дәм ұсынамыз. Әр тағам — шеф-аспаздың шеберлігі мен жаңа ингредиенттердің үйлесімі." data-ru="Мы предлагаем уютную атмосферу и неповторимый вкус в городе Актобе. Каждое блюдо — мастерство шеф-повара и сочетание свежих ингредиентов.">Біз Ақтөбе қаласында жайлы атмосфера мен ерекше дәм ұсынамыз. Әр тағам — шеф-аспаздың шеберлігі мен жаңа ингредиенттердің үйлесімі.</p>
+            <p data-kk="Достарыңызбен, отбасыңызбен немесе іскерлік кездесулерге келіңіз. Біз сіздерді күтеміз!" data-ru="Приходите с друзьями, семьёй или на деловые встречи. Мы ждём вас!">Достарыңызбен, отбасыңызбен немесе іскерлік кездесулерге келіңіз. Біз сіздерді күтеміз!</p>
+            <a href="https://www.instagram.com/cafe_qypshaq" target="_blank" class="btn btn-gold" style="margin-top:12px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION / MAP -->
+<section id="location">
+    <div class="section-header fade-in">
+        <h2 data-kk="Мекенжай" data-ru="Адрес">Мекенжай</h2>
+        <p data-kk="Ақтөбе қ., А. Молдагулова көшесі 36/1" data-ru="г. Актобе, ул. А. Молдагулова 36/1">Ақтөбе қ., А. Молдагулова көшесі 36/1</p>
+        <div class="gold-line"></div>
+    </div>
+    <div class="map-wrapper fade-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2474.5!2d57.209!3d50.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4182181cc3820f1b%3A0xbcf50f1a5ea5c37d!2z0JEuINCc0L7Qu9C00LDQs9GD0LvQvtCy0LAgMzYvMSwg0JDQutGC0L7QsdC1LCDQkNC60YLRj9Cx0LjQvdGB0LrQsNGPINC-0LHQu9Cw0YHRgtGMLCDQmtCw0LfQsNGF0YHRgtCw0L0!5e0!3m2!1skk!2skz!4v1700000000000!5m2!1skk!2skz" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="logo-area" style="margin-bottom:8px;">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50%" y="55%" dominant-baseline="central" text-anchor="middle" fill="#C8A961" font-family="'Playfair Display', serif" font-size="24" font-weight="700">Q</text>
+                    </svg>
+                </div>
+                <div class="logo">QYPSHAQ</div>
+            </div>
+            <p data-kk="&copy; 2026 Cafe Qypshaq. Барлық құқықтар қорғалған." data-ru="&copy; 2026 Cafe Qypshaq. Все права защищены.">&copy; 2026 Cafe Qypshaq. Барлық құқықтар қорғалған.</p>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/cafe_qypshaq" target="_blank" class="social-link" title="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://wa.me/77070320404" target="_blank" class="social-link" title="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Cart">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    <span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+        <h3 data-kk="Корзина" data-ru="Корзина">Корзина</h3>
+        <button class="cart-close" onclick="closeCart()" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+            <p data-kk="Корзина бос" data-ru="Корзина пуста">Корзина бос</p>
+        </div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span data-kk="Жалпы сома:" data-ru="Итого:">Жалпы сома:</span>
+            <strong id="cartTotal">0 &#8376;</strong>
+        </div>
+        <button class="btn-whatsapp" onclick="sendWhatsApp()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-kk="WhatsApp арқылы тапсырыс беру" data-ru="Заказать через WhatsApp">WhatsApp арқылы тапсырыс беру</span>
+        </button>
+    </div>
+</div>
+
+<script>
+// ===== MENU DATA =====
+const menuItems = [
+    // Салаттар
+    { id: 1, cat: 'salad', nameKk: 'Цезарь салаты', nameRu: 'Салат Цезарь', descKk: 'Тауық еті, айсберг, пармезан, крутон, цезарь соусы', descRu: 'Куриное филе, айсберг, пармезан, крутоны, соус цезарь', price: 2800, img: 'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600&q=80' },
+    { id: 2, cat: 'salad', nameKk: 'Грек салаты', nameRu: 'Греческий салат', descKk: 'Қияр, қызанақ, фета ірімшігі, зәйтүн, зәйтүн майы', descRu: 'Огурцы, помидоры, сыр фета, оливки, оливковое масло', price: 2200, img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80' },
+    { id: 3, cat: 'salad', nameKk: 'Витаминді салат', nameRu: 'Витаминный салат', descKk: 'Қырыққабат, сәбіз, қияр, лимон шырыны', descRu: 'Капуста, морковь, огурец, лимонный сок', price: 1500, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80' },
+    { id: 4, cat: 'salad', nameKk: 'Тауықпен жылы салат', nameRu: 'Тёплый салат с курицей', descKk: 'Тауық еті, көкөніс, кунжут, соя соусы', descRu: 'Куриное филе, овощи, кунжут, соевый соус', price: 3200, img: 'https://images.unsplash.com/photo-1604497181015-76590d828b75?w=600&q=80' },
+    { id: 5, cat: 'salad', nameKk: 'Оливье', nameRu: 'Оливье', descKk: 'Классикалық оливье сары майлы соуспен', descRu: 'Классический оливье с майонезом', price: 1800, img: 'https://images.unsplash.com/photo-1547496502-affa22d38842?w=600&q=80' },
+
+    // Ыстық тағамдар
+    { id: 6, cat: 'hot', nameKk: 'Бешбармақ', nameRu: 'Бешбармак', descKk: 'Сиыр еті, қамыр жапырағы, сорпа, пияз', descRu: 'Говядина, тесто, бульон, лук', price: 4500, img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80' },
+    { id: 7, cat: 'hot', nameKk: 'Куырдақ', nameRu: 'Куырдак', descKk: 'Қой еті мен ішек-қарын, картоп, пияз', descRu: 'Баранина с субпродуктами, картофель, лук', price: 3800, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80' },
+    { id: 8, cat: 'hot', nameKk: 'Лагман', nameRu: 'Лагман', descKk: 'Қолдан жасалған кеспе, сиыр еті, көкөністер', descRu: 'Домашняя лапша, говядина, овощи', price: 2800, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80' },
+    { id: 9, cat: 'hot', nameKk: 'Манты (5 дана)', nameRu: 'Манты (5 шт)', descKk: 'Сиыр еті мен пиязды қолмен жасалған манты', descRu: 'Домашние манты с говядиной и луком', price: 2500, img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80' },
+    { id: 10, cat: 'hot', nameKk: 'Плов', nameRu: 'Плов', descKk: 'Сиыр еті, күріш, сәбіз, дәмдеуіштер', descRu: 'Говядина, рис, морковь, специи', price: 2800, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80' },
+    { id: 11, cat: 'hot', nameKk: 'Стейк (Рибай)', nameRu: 'Стейк (Рибай)', descKk: 'Мраморлы сиыр еті, көкөніс гарниры', descRu: 'Мраморная говядина, овощной гарнир', price: 7500, img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80' },
+    { id: 12, cat: 'hot', nameKk: 'Тауық котлет', nameRu: 'Куриная котлета', descKk: 'Тауық етінен котлет, картоп пюресі', descRu: 'Котлета из курицы, картофельное пюре', price: 2200, img: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=600&q=80' },
+
+    // Комбо
+    { id: 13, cat: 'combo', nameKk: 'Комбо №1 "Дәстүрлі"', nameRu: 'Комбо №1 "Традиционное"', descKk: 'Бешбармақ + Оливье + шай', descRu: 'Бешбармак + Оливье + чай', price: 5900, img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80' },
+    { id: 14, cat: 'combo', nameKk: 'Комбо №2 "Отбасылық"', nameRu: 'Комбо №2 "Семейное"', descKk: 'Лагман + Манты(5) + 2 шай', descRu: 'Лагман + Манты(5) + 2 чая', price: 4800, img: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80' },
+    { id: 15, cat: 'combo', nameKk: 'Комбо №3 "Бизнес-ланч"', nameRu: 'Комбо №3 "Бизнес-ланч"', descKk: 'Салат + Ыстық тағам + Сусын', descRu: 'Салат + Горячее + Напиток', price: 3500, img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80' },
+    { id: 16, cat: 'combo', nameKk: 'Комбо №4 "Стейк сет"', nameRu: 'Комбо №4 "Стейк сет"', descKk: 'Рибай стейк + Грек салаты + лимонад', descRu: 'Стейк рибай + Греческий салат + лимонад', price: 8900, img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=80' },
+];
+
+// ===== STATE =====
+let currentLang = 'kk';
+let currentCategory = 'all';
+let cart = {};
+
+// ===== VIDEO =====
+(function() {
+    const video = document.getElementById('heroVideo');
+    const toggle = document.getElementById('videoToggle');
+    const fallback = document.getElementById('heroFallback');
+
+    video.addEventListener('canplay', function() {
+        toggle.style.display = 'flex';
+    });
+
+    video.addEventListener('error', function() {
+        video.style.display = 'none';
+        fallback.style.display = 'block';
+        toggle.style.display = 'none';
+    });
+
+    // If video source fails
+    var source = video.querySelector('source');
+    if (source) {
+        source.addEventListener('error', function() {
+            video.style.display = 'none';
+            fallback.style.display = 'block';
+            toggle.style.display = 'none';
+        });
+    }
+})();
+
+function toggleVideo() {
+    const video = document.getElementById('heroVideo');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playIcon = document.getElementById('playIcon');
+    if (video.paused) {
+        video.play();
+        pauseIcon.style.display = 'block';
+        playIcon.style.display = 'none';
+    } else {
+        video.pause();
+        pauseIcon.style.display = 'none';
+        playIcon.style.display = 'block';
+    }
+}
+
+// ===== LANGUAGE =====
+function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === (lang === 'kk' ? 'ҚАЗ' : 'РУС'));
+    });
+    document.querySelectorAll('[data-kk]').forEach(el => {
+        if (el.innerHTML && el.innerHTML.includes('&copy;')) {
+            el.innerHTML = el.getAttribute('data-' + lang);
+        } else {
+            el.textContent = el.getAttribute('data-' + lang);
+        }
+    });
+    renderMenu();
+    renderCart();
+}
+
+// ===== MENU =====
+function filterMenu(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    renderMenu();
+}
+
+function renderMenu() {
+    const grid = document.getElementById('menuGrid');
+    const items = currentCategory === 'all' ? menuItems : menuItems.filter(i => i.cat === currentCategory);
+    grid.innerHTML = items.map(item => {
+        const name = currentLang === 'kk' ? item.nameKk : item.nameRu;
+        const desc = currentLang === 'kk' ? item.descKk : item.descRu;
+        const qty = cart[item.id] || 0;
+        return '<div class="menu-card" data-cat="' + item.cat + '">' +
+            '<img class="menu-card-img" src="' + item.img + '" alt="' + name + '" loading="lazy">' +
+            '<div class="menu-card-body">' +
+                '<div class="menu-card-info">' +
+                    '<div class="menu-card-name">' + name + '</div>' +
+                    '<div class="menu-card-desc">' + desc + '</div>' +
+                    '<div class="menu-card-price">' + item.price.toLocaleString() + ' \u20B8</div>' +
+                '</div>' +
+                '<div class="menu-card-action">' +
+                    '<button class="add-btn" onclick="addToCart(' + item.id + ')" style="' + (qty > 0 ? 'display:none' : '') + '" id="addBtn' + item.id + '">+</button>' +
+                    '<div class="qty-control ' + (qty > 0 ? 'visible' : '') + '" id="qtyCtrl' + item.id + '">' +
+                        '<button class="qty-btn" onclick="changeQty(' + item.id + ', -1)">\u2212</button>' +
+                        '<span class="qty-num" id="qty' + item.id + '">' + qty + '</span>' +
+                        '<button class="qty-btn" onclick="changeQty(' + item.id + ', 1)">+</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+    }).join('');
+}
+
+// ===== CART =====
+function addToCart(id) {
+    cart[id] = 1;
+    renderMenu();
+    updateCartFab();
+}
+
+function changeQty(id, delta) {
+    cart[id] = (cart[id] || 0) + delta;
+    if (cart[id] <= 0) delete cart[id];
+    renderMenu();
+    updateCartFab();
+}
+
+function updateCartFab() {
+    const total = Object.values(cart).reduce((s, q) => s + q, 0);
+    document.getElementById('cartBadge').textContent = total;
+    document.getElementById('cartFab').classList.toggle('visible', total > 0);
+}
+
+function openCart() {
+    renderCart();
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartPanel').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartPanel').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function renderCart() {
+    const body = document.getElementById('cartBody');
+    const ids = Object.keys(cart);
+    if (ids.length === 0) {
+        body.innerHTML = '<div class="cart-empty"><p>' + (currentLang === 'kk' ? 'Корзина бос' : 'Корзина пуста') + '</p></div>';
+        document.getElementById('cartTotal').textContent = '0 \u20B8';
+        return;
+    }
+    let total = 0;
+    body.innerHTML = ids.map(id => {
+        const item = menuItems.find(i => i.id == id);
+        const name = currentLang === 'kk' ? item.nameKk : item.nameRu;
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        return '<div class="cart-item">' +
+            '<div class="cart-item-info">' +
+                '<h4>' + name + '</h4>' +
+                '<small>' + qty + ' \u00D7 ' + item.price.toLocaleString() + ' \u20B8</small>' +
+            '</div>' +
+            '<div class="cart-item-right">' +
+                '<span class="cart-item-price">' + subtotal.toLocaleString() + ' \u20B8</span>' +
+                '<button class="cart-remove" onclick="removeFromCart(' + id + ')">&#10005;</button>' +
+            '</div>' +
+        '</div>';
+    }).join('');
+    document.getElementById('cartTotal').textContent = total.toLocaleString() + ' \u20B8';
+}
+
+function removeFromCart(id) {
+    delete cart[id];
+    renderCart();
+    renderMenu();
+    updateCartFab();
+    if (Object.keys(cart).length === 0) closeCart();
+}
+
+// ===== WHATSAPP ORDER =====
+function sendWhatsApp() {
+    const ids = Object.keys(cart);
+    if (ids.length === 0) return;
+
+    let total = 0;
+    const header = currentLang === 'kk' ? '\uD83C\uDF7D *Cafe Qypshaq \u2014 Жаңа тапсырыс*' : '\uD83C\uDF7D *Cafe Qypshaq \u2014 Новый заказ*';
+    const lines = [header, ''];
+    ids.forEach(id => {
+        const item = menuItems.find(i => i.id == id);
+        const name = currentLang === 'kk' ? item.nameKk : item.nameRu;
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        lines.push('\u2022 ' + name + ' \u00D7 ' + qty + ' \u2014 ' + subtotal.toLocaleString() + ' \u20B8');
+    });
+    lines.push('');
+    lines.push(currentLang === 'kk' ? '*Жалпы сома: ' + total.toLocaleString() + ' \u20B8*' : '*Итого: ' + total.toLocaleString() + ' \u20B8*');
+
+    const text = encodeURIComponent(lines.join('\n'));
+    window.open('https://wa.me/77070320404?text=' + text, '_blank');
+}
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Close mobile menu on resize
+window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) closeMobile();
+});
+
+// ===== SCROLL ANIMATION =====
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+        if (e.isIntersecting) e.target.classList.add('visible');
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+// ===== INIT =====
+renderMenu();
+</script>
+
+</body>
+</html>
